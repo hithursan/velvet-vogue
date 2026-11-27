@@ -104,6 +104,108 @@
                 </a>
             </div>
         </div>
+                    <div class="order-summary" id="orderSummary">
+                <h2 class="summary-title">Order Summary</h2>
+                <div class="summary-divider"></div>
+
+                <div class="summary-row">
+                    <span>Subtotal (<span id="summaryItemCount">0</span> items)</span>
+                    <span class="summary-value">LKR <span id="subtotal">0</span></span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span class="summary-value" id="shippingValue">LKR 1,500</span>
+                </div>
+
+                <div class="summary-row discount-row" id="discountRow" style="display: none;">
+                    <span>Discount (<span id="couponAppliedCode"></span>)</span>
+                    <span class="summary-value discount">- LKR <span id="discountAmount">0</span></span>
+                </div>
+
+                <div class="summary-row tax-row">
+                    <span>Tax (5%)</span>
+                    <span class="summary-value">LKR <span id="taxAmount">0</span></span>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row total-row">
+                    <span>Total</span>
+                    <span class="summary-total">LKR <span id="totalAmount">0</span></span>
+                </div>
+
+                <div class="coupon-section">
+                    <h4>Have a Promo Code?</h4>
+                    <div class="coupon-input-wrapper">
+                        <input type="text" id="couponInput" placeholder="Enter coupon code" />
+                        <button class="apply-coupon-btn" id="applyCouponBtn">Apply</button>
+                    </div>
+                    <div class="coupon-message" id="couponMessage"></div>
+                    
+                    <div class="available-coupons">
+                        <p><i class="fas fa-gift"></i> Try: <strong>WELCOME10</strong>, <strong>VOGUE20</strong>, <strong>FREESHIP</strong></p>
+                    </div>
+                </div>
+
+                <!-- Checkout Button -->
+                <button class="checkout-btn" id="checkoutBtn">
+                    <span>Proceed to Checkout</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+
+                <!-- Trust Badges -->
+                <div class="trust-badges">
+                    <div class="trust-item">
+                        <i class="fas fa-lock"></i>
+                        <span>Secure Payment</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-undo"></i>
+                        <span>Easy Returns</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-shipping-fast"></i>
+                        <span>Fast Delivery</span>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="payment-methods">
+                    <p>We Accept:</p>
+                    <div class="payment-icons">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-amex"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                        <i class="fab fa-cc-apple-pay"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="recommended-section">
+        <div class="recommended-header">
+            <p class="recommended-tag">✦ You May Also Like ✦</p>
+            <h2 class="recommended-title">
+                Recommended
+                <span class="recommended-italic">For You</span>
+            </h2>
+        </div>
+        
+        <div class="recommended-grid" id="recommendedGrid">
+            <!-- Products loaded dynamically -->
+        </div>
+    </section>
+
+    <div class="cart-notification" id="cartNotification">
+        <i class="fas fa-check-circle"></i>
+        <div>
+            <h4 id="notifTitle">Success!</h4>
+            <p id="notifText">Action completed</p>
+        </div>
+    </div>
     </section>
     
     <script src="./cart.js"></script>
