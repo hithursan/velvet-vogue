@@ -586,3 +586,197 @@ body {
     font-weight: 700;
     text-shadow: 0 0 10px var(--shadow);
 }
+.item-info-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dashed var(--border);
+}
+
+.quantity-selector {
+    display: inline-flex;
+    align-items: center;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.qty-btn {
+    width: 35px;
+    height: 35px;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 12px;
+    cursor: none;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qty-btn:hover:not(:disabled) {
+    background: var(--pink);
+    color: #fff;
+}
+
+.qty-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.qty-input {
+    width: 40px;
+    height: 35px;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    outline: none;
+    cursor: none;
+}
+
+.qty-input::-webkit-inner-spin-button,
+.qty-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+}
+
+.item-total {
+    font-size: 20px;
+    color: var(--pink);
+    font-weight: 700;
+    text-shadow: 0 0 15px var(--shadow);
+}
+
+.item-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.item-action-btn {
+    width: 38px;
+    height: 38px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    border-radius: 50%;
+    font-size: 14px;
+    cursor: none;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.item-action-btn:hover {
+    border-color: var(--pink);
+    color: var(--pink);
+    transform: scale(1.1) rotate(360deg);
+}
+
+.item-action-btn.remove-btn:hover {
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.continue-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+    padding: 12px 25px;
+    color: var(--pink);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    border: 1px solid var(--pink);
+    border-radius: 30px;
+    transition: all 0.3s;
+}
+
+.continue-link:hover {
+    background: var(--pink);
+    color: #fff;
+    transform: translateX(-5px);
+    box-shadow: 0 10px 25px var(--shadow);
+}
+
+.continue-link:hover i {
+    transform: translateX(-3px);
+}
+
+.continue-link i {
+    transition: transform 0.3s;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.empty-cart-icon {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 25px;
+    background: rgba(255, 77, 148, 0.1);
+    border: 2px solid var(--pink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--pink);
+    font-size: 50px;
+    animation: emptyPulse 2s ease infinite;
+}
+
+@keyframes emptyPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 30px var(--shadow); }
+    50% { transform: scale(1.05); box-shadow: 0 0 50px var(--pink); }
+}
+
+.empty-cart h3 {
+    font-family: 'Italiana', serif;
+    font-size: 2rem;
+    color: var(--text);
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.empty-cart p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+.continue-shopping-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 40px;
+    background: var(--pink);
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: all 0.3s;
+    box-shadow: 0 10px 30px var(--shadow);
+}
+
+.continue-shopping-btn:hover {
+    background: var(--dark-rose);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px var(--shadow);
+}
