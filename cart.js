@@ -65,3 +65,182 @@ if (cartParticles) {
         cartParticles.appendChild(particle);
     }
 }
+const availableCoupons = {
+    'WELCOME10': { discount: 10, type: 'percentage', minAmount: 0, description: '10% off entire order' },
+    'VOGUE20': { discount: 20, type: 'percentage', minAmount: 20000, description: '20% off on orders above LKR 20,000' },
+    'FREESHIP': { discount: 1500, type: 'shipping', minAmount: 0, description: 'Free shipping' },
+    'SAVE500': { discount: 500, type: 'fixed', minAmount: 5000, description: 'LKR 500 off on orders above LKR 5,000' },
+    'LUXURY30': { discount: 30, type: 'percentage', minAmount: 30000, description: '30% off on orders above LKR 30,000' }
+};
+
+
+let cart = JSON.parse(localStorage.getItem('velvetVogueCart') || '[]');
+let appliedCoupon = JSON.parse(localStorage.getItem('appliedCoupon') || 'null');
+const SHIPPING_COST = 1500;
+const FREE_SHIPPING_THRESHOLD = 15000;
+const TAX_RATE = 0.05; // 5%
+
+function loadCart() {
+    const cartItemsList = document.getElementById('cartItemsList');
+    const emptyCart = document.getElementById('emptyCart');
+    const continueLink = document.getElementById('continueLink');
+    const orderSummary = document.getElementById('orderSummary');
+    const clearCartBtn = document.getElementById('clearCartBtn');
+    const shippingBar = document.getElementById('shippingBar');
+    
+    if (cart.length === 0) {
+        cartItemsList.style.display = 'none';
+        emptyCart.style.display = 'block';
+        continueLink.style.display = 'none';
+        orderSummary.style.display = 'none';
+        clearCartBtn.style.display = 'none';
+        shippingBar.style.display = 'none';
+        updateCartCount();
+        return;
+    }
+    
+    cartItemsList.style.display = 'flex';
+    emptyCart.style.display = 'none';
+    continueLink.style.display = 'inline-flex';
+    orderSummary.style.display = 'block';
+    clearCartBtn.style.display = 'flex';
+    shippingBar.style.display = 'block';
+    
+    cartItemsList.innerHTML = '';
+    
+    cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        
+        const itemHTML = `
+            <div class="cart-item" data-index="${index}">
+                <div class="item-image" style="background-image: url('${item.image}')"></div>
+                
+                <div class="item-details">
+                    <div class="item-info-top">
+                        <p class="item-category">${item.category || 'Luxury'}</p>
+                        <h3 class="item-name">${item.name}</h3>
+                        <div class="item-variants">
+                            <span class="variant-tag">
+                                <span class="color-dot" style="background: ${getColorCode(item.color)}"></span>
+                                <strong>Color:</strong> ${item.color}
+                            </span>
+                            <span class="variant-tag">
+                                <strong>Size:</strong> ${item.size}
+                            </span>
+                        </div>
+                        <p class="item-price">LKR ${item.price.toLocaleString('en-IN')} <span style="color: var(--text-dim); font-size: 12px; font-weight: 400;">per item</span></p>
+                    </div>
+                    
+                    <div class="item-info-bottom">
+                        <div class="quantity-selector">
+                            <button class="qty-btn qty-minus" data-index="${index}" ${item.quantity <= 1 ? 'disabled' : ''}>
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <input type="number" class="qty-input" value="${item.quantity}" min="1" max="20" readonly data-index="${index}">
+                            <button class="qty-btn qty-plus" data-index="${index}">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <p class="item-total">LKR ${itemTotal.toLocaleString('en-IN')}</p>
+                    </div>
+                </div>
+                
+                <div class="item-actions">
+                    <button class="item-action-btn wishlist-btn" data-index="${index}" title="Move to Wishlist">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <button class="item-action-btn remove-btn" data-index="${index}" title="Remove Item">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+        
+        cartItemsList.innerHTML += itemHTML;
+    });
+    
+    // Attach event listeners
+    attachCartEventListeners();
+    
+    // Update calculations
+    updateSummary();
+    updateCartCount();
+    updateShippingBar();
+    
+    console.log('✅ Cart loaded:', cart.length, 'items');
+}
+
+function getColorCode(colorName) {
+    const colorMap = {
+        'Midnight Black': '#000',
+        'Navy Blue': '#1a237e',
+        'Charcoal Gray': '#37474f',
+        'Burgundy': '#6a1b1a',
+        'Rose Pink': '#ff4d94',
+        'Deep Wine': '#722f37',
+        'Royal Purple': '#4a148c',
+        'Jet Black': '#000',
+        'Charcoal': '#37474f',
+        'Navy': '#1a237e',
+        'Rich Black': '#000',
+        'Rose Gold': '#e8b4b8',
+        'Wine Red': '#6a1b1a',
+        'Champagne': '#f7e7ce',
+        'Ivory White': '#fffff0',
+        'Blush Pink': '#ffc0cb',
+        'Classic Black': '#000',
+        'Midnight Blue': '#191970',
+        'Blossom Pink': '#ff4d94',
+        'White': '#fff',
+        'Peach': '#ffdab9',
+        'Yellow Gold': '#d4af37',
+        'White Gold': '#e8e8e8',
+        'Ocean Blue': '#2980b9',
+        'Sky Blue': '#87ceeb',
+        'Scarlet Red': '#c0392b',
+        'Pearl White': '#f0f0f0',
+        'Off White': '#faf0e6',
+        'Light Blue': '#add8e6',
+        'Onyx Black': '#000',
+        'Midnight Navy': '#191970'
+    };
+    return colorMap[colorName] || '#ff4d94';
+}
+
+function attachCartEventListeners() {
+    // Quantity plus buttons
+    document.querySelectorAll('.qty-plus').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const index = parseInt(e.currentTarget.dataset.index);
+            increaseQuantity(index);
+        });
+        attachCursorHover(btn);
+    });
+    
+    // Quantity minus buttons
+    document.querySelectorAll('.qty-minus').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const index = parseInt(e.currentTarget.dataset.index);
+            decreaseQuantity(index);
+        });
+        attachCursorHover(btn);
+    });
+    
+    // Remove buttons
+    document.querySelectorAll('.remove-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const index = parseInt(e.currentTarget.dataset.index);
+            removeItem(index);
+        });
+        attachCursorHover(btn);
+    });
+    
+    // Wishlist buttons
+    document.querySelectorAll('.wishlist-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const index = parseInt(e.currentTarget.dataset.index);
+            moveToWishlist(index);
+        });
+        attachCursorHover(btn);
+    });
+}
