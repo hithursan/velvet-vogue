@@ -305,3 +305,74 @@ if (clearCartBtn) {
         }
     });
 }
+function updateSummary() {
+    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+    
+    let shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
+    let discount = 0;
+    let discountLabel = '';
+    
+    // Apply coupon
+    if (appliedCoupon) {
+        const coupon = availableCoupons[appliedCoupon];
+        if (coupon && subtotal >= coupon.minAmount) {
+            if (coupon.type === 'percentage') {
+                discount = Math.floor(subtotal * (coupon.discount / 100));
+            } else if (coupon.type === 'fixed') {
+                discount = coupon.discount;
+            } else if (coupon.type === 'shipping') {
+                shipping = 0;
+                discount = SHIPPING_COST;
+            }
+            discountLabel = appliedCoupon;
+        } else {
+            appliedCoupon = null;
+            localStorage.removeItem('appliedCoupon');
+        }
+    }
+    
+    const tax = Math.floor((subtotal - discount) * TAX_RATE);
+    const total = subtotal + shipping - discount + tax;
+    
+    // Update UI
+    document.getElementById('subtotal').textContent = subtotal.toLocaleString('en-IN');
+    document.getElementById('summaryItemCount').textContent = itemCount;
+    document.getElementById('itemsCount').textContent = itemCount;
+    document.getElementById('shippingValue').textContent = shipping === 0 ? 'FREE' : `LKR ${shipping.toLocaleString('en-IN')}`;
+    document.getElementById('taxAmount').textContent = tax.toLocaleString('en-IN');
+    document.getElementById('totalAmount').textContent = total.toLocaleString('en-IN');
+    
+    // Discount display
+    const discountRow = document.getElementById('discountRow');
+    if (discount > 0) {
+        discountRow.style.display = 'flex';
+        document.getElementById('discountAmount').textContent = discount.toLocaleString('en-IN');
+        document.getElementById('couponAppliedCode').textContent = discountLabel;
+    } else {
+        discountRow.style.display = 'none';
+    }
+    
+    // Shipping color update
+    if (shipping === 0) {
+        document.getElementById('shippingValue').style.color = 'var(--success)';
+    } else {
+        document.getElementById('shippingValue').style.color = 'var(--text)';
+    }
+}
+
+function updateShippingBar() {
+    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const progress = Math.min((subtotal / FREE_SHIPPING_THRESHOLD) * 100, 100);
+    const remaining = Math.max(FREE_SHIPPING_THRESHOLD - subtotal, 0);
+    
+    document.getElementById('shippingProgress').style.width = progress + '%';
+    
+    if (remaining > 0) {
+        document.getElementById('shippingMessage').textContent = 
+            `Add LKR ${remaining.toLocaleString('en-IN')} more for FREE shipping! 🚚`;
+    } else {
+        document.getElementById('shippingMessage').innerHTML = 
+            `🎉 <strong>Congratulations!</strong> You've unlocked FREE shipping!`;
+    }
+}
