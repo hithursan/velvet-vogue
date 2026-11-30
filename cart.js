@@ -376,3 +376,145 @@ function updateShippingBar() {
             `🎉 <strong>Congratulations!</strong> You've unlocked FREE shipping!`;
     }
 }
+const applyCouponBtn = document.getElementById('applyCouponBtn');
+if (applyCouponBtn) {
+    applyCouponBtn.addEventListener('click', () => {
+        applyCoupon();
+    });
+}
+
+const couponInput = document.getElementById('couponInput');
+if (couponInput) {
+    couponInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') applyCoupon();
+    });
+}
+
+function applyCoupon() {
+    const couponInput = document.getElementById('couponInput');
+    const couponMessage = document.getElementById('couponMessage');
+    const code = couponInput.value.trim().toUpperCase();
+    
+    if (!code) {
+        couponMessage.textContent = '⚠️ Please enter a coupon code';
+        couponMessage.className = 'coupon-message error';
+        return;
+    }
+    
+    const coupon = availableCoupons[code];
+    
+    if (!coupon) {
+        couponMessage.textContent = '❌ Invalid coupon code';
+        couponMessage.className = 'coupon-message error';
+        return;
+    }
+    
+    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    
+    if (subtotal < coupon.minAmount) {
+        couponMessage.textContent = `⚠️ Minimum order LKR ${coupon.minAmount.toLocaleString('en-IN')} required`;
+        couponMessage.className = 'coupon-message error';
+        return;
+    }
+    
+    appliedCoupon = code;
+    localStorage.setItem('appliedCoupon', JSON.stringify(appliedCoupon));
+    couponMessage.textContent = `✅ ${coupon.description} applied!`;
+    couponMessage.className = 'coupon-message success';
+    couponInput.value = '';
+    updateSummary();
+    showNotification(`Coupon ${code} applied successfully!`, 'success');
+}
+
+const checkoutBtn = document.getElementById('checkoutBtn');
+if (checkoutBtn) {
+    checkoutBtn.addEventListener('click', () => {
+        if (cart.length === 0) {
+            showNotification('Your cart is empty!', 'error');
+            return;
+        }
+
+        if (appliedCoupon) {
+            localStorage.setItem('appliedCoupon', JSON.stringify(appliedCoupon));
+        }
+        
+        const total = document.getElementById('totalAmount').textContent;
+        showNotification(`Proceeding to checkout... Total: LKR ${total}`, 'success');
+        
+        setTimeout(() => {
+            window.location.href = 'checkout.html';
+        }, 1000);
+    });
+}
+
+function updateCartCount() {
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const cartCountEl = document.getElementById('cartCount');
+    if (cartCountEl) cartCountEl.textContent = count;
+    localStorage.setItem('cartCount', count);
+}
+
+function saveCart() {
+    localStorage.setItem('velvetVogueCart', JSON.stringify(cart));
+}
+
+function showNotification(message, type = 'success') {
+    const notification = document.getElementById('cartNotification');
+    const notifTitle = document.getElementById('notifTitle');
+    const notifText = document.getElementById('notifText');
+    
+    if (!notification) return;
+    
+    notification.className = 'cart-notification';
+    if (type === 'error') {
+        notification.classList.add('error');
+        notifTitle.textContent = 'Error!';
+        notification.querySelector('i').className = 'fas fa-exclamation-circle';
+    } else {
+        notifTitle.textContent = 'Success!';
+        notification.querySelector('i').className = 'fas fa-check-circle';
+    }
+    
+    notifText.textContent = message;
+    notification.classList.add('show');
+    
+    setTimeout(() => {
+        notification.classList.remove('show');
+    }, 3000);
+}
+
+function loadRecommendedProducts() {
+    // Simple recommended products 
+    const recommendedProducts = [
+        { id: 1, name: 'Midnight Prestige Suit', price: 24999, image: './products/product_1/img_1.jpg' },
+        { id: 5, name: 'Ivory Silk Dress', price: 19999, image: './products/product_5/img_1.jpg' },
+        { id: 8, name: 'Gold Cascade Necklace', price: 12999, image: './products/product_8/img_1.jpg' },
+        { id: 4, name: 'Velvet Luxe Handbag', price: 15999, image: './products/product_4/img_1.jpg' }
+    ];
+    
+    const grid = document.getElementById('recommendedGrid');
+    if (!grid) return;
+    
+    grid.innerHTML = '';
+    recommendedProducts.forEach(product => {
+        const card = document.createElement('div');
+        card.className = 'recommended-card';
+        card.innerHTML = `
+            <div class="recommended-img" style="background-image: url('${product.image}')"></div>
+            <div class="recommended-info">
+                <h3>${product.name}</h3>
+                <p class="price">LKR ${product.price.toLocaleString('en-IN')}</p>
+            </div>
+        `;
+        card.onclick = () => window.location.href = `product-details.html?id=${product.id}`;
+        attachCursorHover(card);
+        grid.appendChild(card);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    console.log('🚀 Cart Page Loading...');
+    loadCart();
+    loadRecommendedProducts();
+    console.log('✨ Velvet Vogue Cart Loaded');
+});
