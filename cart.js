@@ -244,3 +244,64 @@ function attachCartEventListeners() {
         attachCursorHover(btn);
     });
 }
+function increaseQuantity(index) {
+    if (cart[index].quantity < 20) {
+        cart[index].quantity++;
+        saveCart();
+        loadCart();
+    } else {
+        showNotification('Maximum quantity reached!', 'error');
+    }
+}
+
+function decreaseQuantity(index) {
+    if (cart[index].quantity > 1) {
+        cart[index].quantity--;
+        saveCart();
+        loadCart();
+    }
+}
+
+function removeItem(index) {
+    const itemName = cart[index].name;
+    const itemEl = document.querySelector(`.cart-item[data-index="${index}"]`);
+    
+    if (itemEl) {
+        itemEl.classList.add('removing');
+        setTimeout(() => {
+            cart.splice(index, 1);
+            saveCart();
+            loadCart();
+            showNotification(`${itemName} removed from cart`, 'success');
+        }, 400);
+    }
+}
+
+function moveToWishlist(index) {
+    const item = cart[index];
+    let wishlist = JSON.parse(localStorage.getItem('velvetVogueWishlist') || '[]');
+    
+    if (!wishlist.includes(item.id)) {
+        wishlist.push(item.id);
+        localStorage.setItem('velvetVogueWishlist', JSON.stringify(wishlist));
+    }
+    
+    removeItem(index);
+    showNotification(`${item.name} moved to wishlist!`, 'success');
+}
+
+const clearCartBtn = document.getElementById('clearCartBtn');
+if (clearCartBtn) {
+    clearCartBtn.addEventListener('click', () => {
+        if (cart.length === 0) return;
+        
+        if (confirm('Are you sure you want to clear your cart?')) {
+            cart = [];
+            appliedCoupon = null;
+            localStorage.removeItem('appliedCoupon');
+            saveCart();
+            loadCart();
+            showNotification('Cart cleared successfully', 'success');
+        }
+    });
+}
