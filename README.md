@@ -29,6 +29,7 @@ velvet-vogue/
 ├── categories.html
 ├── categories.css
 ├── categories.js
+├── cart.html
 ├── products/
 └── image/
 
