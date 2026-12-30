@@ -9,13 +9,45 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-
-
     <div class="cursor-ring" id="cursorRing"></div>
     <div class="cursor-dot" id="cursorDot"></div>
     <button class="theme-toggle" id="themeToggle">
         <i class="fas fa-sun" id="themeIcon"></i>
     </button>
+
+
+   <nav class="navbar" id="navbar">
+    <a href="index.html" class="brand">Velvet Vogue</a>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+        <i class="fas fa-search"></i>
+        <i class="far fa-heart"></i>
+        <a href="./cart.html" class="cart-icon" style="text-decoration: none; color: inherit; position: relative;">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-count" id="cartCount">0</span>
+        </a>
+    </div>
+</nav>
+
+
+    <div class="breadcrumb-section">
+        <div class="breadcrumb-container">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <a href="categories.html">Categories</a>
+            <i class="fas fa-chevron-right"></i>
+            <span id="breadcrumbCategory">Men's Suit</span>
+            <i class="fas fa-chevron-right"></i>
+            <span class="active" id="breadcrumbProduct">Midnight Prestige Suit</span>
+        </div>
+    </div>
+
+
     <script src="./product-details.js"></script>
 </body>
 </html>
