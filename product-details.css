@@ -1,0 +1,123 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+:root[data-theme="dark"] {
+    --bg: #0a0a0a;
+    --bg2: #141414;
+    --bg3: #1a1a1a;
+    --text: #ffffff;
+    --text-muted: #bbbbbb;
+    --text-dim: #888888;
+    --pink: #ff4d94;
+    --rose: #e91e63;
+    --dark-rose: #ad1457;
+    --border: rgba(255, 77, 148, 0.2);
+    --card-bg: #141414;
+    --shadow: rgba(255, 77, 148, 0.3);
+    --nav-bg: rgba(10, 10, 10, 0.85);
+}
+
+
+:root[data-theme="light"] {
+    --bg: #faf7f4;
+    --bg2: #ffffff;
+    --bg3: #f5f0ec;
+    --text: #1a1a1a;
+    --text-muted: #555555;
+    --text-dim: #888888;
+    --pink: #d63384;
+    --rose: #c2185b;
+    --dark-rose: #880e4f;
+    --border: rgba(214, 51, 132, 0.2);
+    --card-bg: #ffffff;
+    --shadow: rgba(214, 51, 132, 0.2);
+    --nav-bg: rgba(250, 247, 244, 0.85);
+}
+
+
+.num-font,
+.current-price, .old-price, .total-price,
+.rating-count, .sold-count, .stock-count,
+.qty-input, .rating-number,
+.related-price, .discount-badge,
+.spec-table td:last-child {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+
+html { scroll-behavior: smooth; }
+
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+    transition: background 0.5s, color 0.5s;
+}
+
+
+.cursor-dot {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: var(--pink);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s;
+    box-shadow: 0 0 15px var(--pink);
+}
+
+
+.cursor-ring {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--pink);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99998;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s cubic-bezier(0.75, -1.27, 0.3, 2.33), height 0.4s cubic-bezier(0.75, -1.27, 0.3, 2.33);
+}
+
+
+.cursor-ring.hover {
+    width: 70px;
+    height: 70px;
+    background: rgba(255, 77, 148, 0.15);
+}
+
+
+.cursor-dot.hover { width: 0; height: 0; }
+
+
+.theme-toggle {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 55px;
+    height: 55px;
+    background: var(--pink);
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: none;
+    z-index: 998;
+    box-shadow: 0 10px 30px var(--shadow);
+    transition: all 0.4s;
+    color: #fff;
+    font-size: 20px;
+}
+
+
+.theme-toggle:hover { transform: rotate(360deg) scale(1.1); }
