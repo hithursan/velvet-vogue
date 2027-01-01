@@ -72,6 +72,162 @@
                     <div class="thumb" data-thumb="4"></div>
                 </div>
             </div>
+                        <!-- RIGHT: Product Info -->
+            <div class="product-info">
+                
+                <!-- Category Tag -->
+                <p class="product-category" id="productCategory">Men's Formal Wear</p>
+                
+                <!-- Product Name -->
+                <h1 class="product-name" id="productName">Midnight Prestige Suit</h1>
+                
+                <!-- Rating -->
+                <div class="product-rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="rating-count">4.9 (<span id="reviewCount">45</span> Reviews)</span>
+                    <span class="separator">|</span>
+                    <span class="sold-count"><span id="soldCount">128</span> Sold</span>
+                </div>
+                
+                <!-- Price -->
+                <div class="product-price-box">
+                    <span class="current-price">LKR <span id="currentPrice">24,999</span></span>
+                    <span class="old-price">LKR <span id="oldPrice">34,999</span></span>
+                    <span class="discount-badge">-30% OFF</span>
+                </div>
+                
+                <!-- Short Description -->
+                <p class="product-desc">
+                    Tailored to perfection with premium Italian wool and refined craftsmanship. This exquisite suit embodies timeless sophistication, meticulously designed for the modern gentleman who values elegance and precision.
+                </p>
+                
+                <!-- Divider -->
+                <div class="info-divider"></div>
+                
+                <!-- Color Selection -->
+                <div class="option-block">
+                    <div class="option-header">
+                        <span class="option-label">Color:</span>
+                        <span class="option-value" id="selectedColor">Midnight Black</span>
+                    </div>
+                    <div class="color-options">
+                        <button class="color-btn active" data-color="Midnight Black" style="background: #000;" title="Midnight Black"></button>
+                        <button class="color-btn" data-color="Navy Blue" style="background: #1a237e;" title="Navy Blue"></button>
+                        <button class="color-btn" data-color="Charcoal Gray" style="background: #37474f;" title="Charcoal Gray"></button>
+                        <button class="color-btn" data-color="Burgundy" style="background: #6a1b1a;" title="Burgundy"></button>
+                    </div>
+                </div>
+                
+                <!-- Size Selection -->
+                <div class="option-block">
+                    <div class="option-header">
+                        <span class="option-label">Size:</span>
+                        <a href="#" class="size-guide-link">
+                            <i class="fas fa-ruler"></i>
+                            Size Guide
+                        </a>
+                    </div>
+                    <div class="size-options">
+                        <button class="size-btn" data-size="S">S</button>
+                        <button class="size-btn active" data-size="M">M</button>
+                        <button class="size-btn" data-size="L">L</button>
+                        <button class="size-btn" data-size="XL">XL</button>
+                        <button class="size-btn sold-out" data-size="XXL" disabled>XXL</button>
+                    </div>
+                </div>
+                
+                <!-- Quantity Selector -->
+                <div class="option-block">
+                    <div class="option-header">
+                        <span class="option-label">Quantity:</span>
+                        <span class="stock-info">
+                            <i class="fas fa-check-circle"></i>
+                            In Stock (<span id="stockCount">12</span> available)
+                        </span>
+                    </div>
+                    <div class="quantity-selector">
+                        <button class="qty-btn minus" id="qtyMinus">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <input type="number" class="qty-input" id="qtyInput" value="1" min="1" max="12" readonly>
+                        <button class="qty-btn plus" id="qtyPlus">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Total Price -->
+                <div class="total-price-box">
+                    <span class="total-label">Total:</span>
+                    <span class="total-price">LKR <span id="totalPrice">24,999</span></span>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn-add-cart" id="addToCartBtn">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Add to Cart</span>
+                    </button>
+                    <button class="btn-buy-now" id="buyNowBtn">
+                        <i class="fas fa-bolt"></i>
+                        <span>Buy Now</span>
+                    </button>
+                    <button class="btn-wishlist" id="wishlistBtn" title="Add to Wishlist">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+                
+                <!-- Features Icons -->
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-shipping-fast"></i>
+                        <div>
+                            <h4>Free Shipping</h4>
+                            <p>Orders over LKR 15,000</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-undo-alt"></i>
+                        <div>
+                            <h4>Easy Returns</h4>
+                            <p>30-day return policy</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <h4>Secure Payment</h4>
+                            <p>SSL protected</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-award"></i>
+                        <div>
+                            <h4>Premium Quality</h4>
+                            <p>Handcrafted excellence</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Share -->
+                <div class="share-section">
+                    <span class="share-label">Share:</span>
+                    <div class="share-icons">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" title="Pinterest"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" title="Copy Link"><i class="fas fa-link"></i></a>
+                    </div>
+                </div>
+                
+            </div>
 
         </div>
     </section>
